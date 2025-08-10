@@ -1,0 +1,29 @@
+@startuml Task5_C4_Context
+!define C4P https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master
+!includeurl C4P/C4_Context.puml
+LAYOUT_LEFT_RIGHT()
+
+Person(customer_new, "Клиент новый", "Посетитель сайта")
+Person(customer_ib, "Клиент банка", "Пользователь интернет-банка")
+
+System(web, "Сайт", "PHP + React", "Витрина кредитов, онлайн-заявка, предскрининг")
+System(ib, "Интернет-банк", "ASP.NET MVC 4.5 + MS SQL", "Кредиты: офферы, заявка, статусы, SMS-OTP")
+System(conveyor, "Кредитный конвейер", "Camunda + Oracle", "BPM обработка заявок, интеграции со скорингом и БКИ")
+System_Ext(scoring, "Скоринг", "Python Flask + PostgreSQL", "Оценка риска, лимиты")
+System_Ext(bki, "БКИ", "External REST", "Кредитная история")
+System(abs, "АБС", "Oracle + PL/SQL", "Счета, проводки, дисбурсы (пакетно)")
+System_Ext(sms, "SMS-шлюз", "", "Уведомления")
+
+Rel(customer_new, web, "Просмотр, заявка", "HTTPS/TLS")
+Rel(customer_ib, ib, "Просмотр, заявка, подтверждение SMS", "HTTPS/TLS + OTP")
+Rel(web, conveyor, "Создание заявки (новый клиент)", "REST/HTTPS")
+Rel(ib, conveyor, "Создание заявки (клиент банка)", "REST/HTTPS")
+Rel(conveyor, scoring, "Оценка заявки", "REST/HTTPS")
+Rel(conveyor, bki, "Запрос кредитной истории", "REST/HTTPS")
+Rel(conveyor, ib, "Статусы заявки", "REST/HTTPS / Webhook")
+Rel(conveyor, web, "Статусы заявки", "REST/HTTPS / Webhook")
+Rel(abs, conveyor, "Синхронизация результатов", "Batch nightly")
+Rel(conveyor, sms, "Статусы для клиента", "REST/HTTPS")
+
+SHOW_LEGEND()
+@enduml

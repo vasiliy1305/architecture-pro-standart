@@ -1,0 +1,20 @@
+@startuml Task4_C4_Context
+!define C4P https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master
+!includeurl C4P/C4_Context.puml
+LAYOUT_LEFT_RIGHT()
+
+Person(bo_dep, "Бэк-офис депозитов", "Ввод/изменение ставок")
+System(rates, "Сервис ставок", "Java/.NET + MS SQL/Oracle", "CRUD ставок, API, версии")
+System_Ext(cc, "Система кол-центра", "Vendor: React+Spring+PostgreSQL", "Операторы")
+System_Ext(pcc, "Партнёрский кол-центр", "External", "Операторы партнёра")
+System_Ext(sftp, "SFTP (DMZ)", "", "Обмен файлами")
+System_Ext(mon, "Мониторинг/Алерты", "", "Алерты экспорта/доступности")
+
+Rel(bo_dep, rates, "Ведение ставок", "HTTPS/TLS (внутр.)")
+Rel(cc, rates, "Чтение актуальных ставок", "REST/HTTPS (read-only)")
+Rel(rates, sftp, "Экспорт ставок (CSV/JSON + hash/sign)", "SFTP push")
+Rel(pcc, sftp, "Забор файла", "SFTP pull")
+Rel(rates, mon, "Метрики/логи", "push")
+
+SHOW_LEGEND()
+@enduml
