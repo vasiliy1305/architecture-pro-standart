@@ -1,0 +1,116 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/25.0.2 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36" version="25.0.2">
+  <diagram name="Схема интеграции приложений (текущая)" id="0">
+    <mxGraphModel dx="1687" dy="3384" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="2400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="act_0" value="Клиент" style="shape=process;rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1">
+          <mxGeometry x="120" y="-20" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="act_1" value="Сотрудник отделения" style="shape=process;rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1">
+          <mxGeometry x="120" y="270" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="act_2" value="Бэк-офис депозитов" style="shape=process;rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1">
+          <mxGeometry x="120" y="350" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="act_3" value="Бэк-офис кредитов" style="shape=process;rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1">
+          <mxGeometry x="120" y="430" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="act_4" value="Оператор кол-центра" style="shape=process;rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;" parent="1" vertex="1">
+          <mxGeometry x="120" y="520" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_0" value="Сайт (PHP+React) — маркетинг" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1">
+          <mxGeometry x="360" y="-240" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_1" value="Интернет-банк ASP.NET MVC 4.5 + MS SQL (монолит)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1">
+          <mxGeometry x="90" y="130" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_2" value="АБС Oracle + Delphi клиент + PL/SQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1">
+          <mxGeometry x="830" y="260" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_3" value="Система кол-центра (вендор) React + Spring Boot + PostgreSQL (микросервисы)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1">
+          <mxGeometry x="770" y="95" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_4" value="Партнёрский кол-центр (внешний)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1">
+          <mxGeometry x="360" y="-150" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_5" value="СМС-шлюз банка" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="280" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_6" value="Телеком-оператор (внешний)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1">
+          <mxGeometry x="1280" y="-20" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_7" value="Кредитный конвейер Camunda + Oracle (BPM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1">
+          <mxGeometry x="830" y="410" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_8" value="Кредитный скоринг Python Flask + PostgreSQL (REST)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" parent="1" vertex="1">
+          <mxGeometry x="840" y="540" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_9" value="Бюро кредитных историй (внешний REST)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1">
+          <mxGeometry x="850" y="660" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="note_rates" value="Ставки: Excel, e-mail между бэк-офисами" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;" parent="1" vertex="1">
+          <mxGeometry x="1210" y="380" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2000" value="Просмотр информации" style="endArrow=block;html=1;" parent="1" source="act_0" target="sys_0" edge="1">
+          <mxGeometry x="-0.2239" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="-210" />
+            </Array>
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_2001" value="Вход: платежи/счета (депозиты пока нет)" style="endArrow=block;html=1;" parent="1" source="act_0" target="sys_1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2002" value="Звонок&amp;nbsp;" style="endArrow=block;html=1;" parent="1" source="act_0" target="sys_4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2003" value="Звонок&amp;nbsp;" style="endArrow=block;html=1;" parent="1" source="act_0" target="sys_3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_2004" value="Операции по депозитам/кредитам вручную" style="endArrow=block;html=1;" parent="1" source="act_1" target="sys_2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2005" value="Сопровождение депозитов" style="endArrow=block;html=1;" parent="1" source="act_2" target="sys_2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2006" value="Работа по заявкам в Конвейере" style="endArrow=block;html=1;" parent="1" source="act_3" target="sys_7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2007" value="Обращения/заявки (интеграция)" style="endArrow=block;html=1;" parent="1" source="sys_3" target="sys_2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2008" value="Уведомления (интеграция)" style="endArrow=block;html=1;" parent="1" source="sys_2" target="sys_5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2009" value="" style="endArrow=block;html=1;" parent="1" source="sys_5" target="sys_6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2010" value="SMS" style="endArrow=block;html=1;" parent="1" source="sys_6" target="act_0" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2011" value="Интеграция по БД (прямой доступ)" style="endArrow=block;html=1;" parent="1" source="sys_1" target="sys_2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2012" value="Заявки: батч раз в сутки (БД→Конвейер)" style="endArrow=block;html=1;" parent="1" source="sys_2" target="sys_7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2013" value="REST: запрос на скоринг (онлайн)" style="endArrow=block;html=1;" parent="1" source="sys_7" target="sys_8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2014" value="REST: запрос в БКИ (онлайн)" style="endArrow=block;html=1;" parent="1" source="sys_8" target="sys_9" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2015" value="Одобренные заявки: батч раз в сутки" style="endArrow=block;html=1;" parent="1" source="sys_7" target="sys_2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2016" value="Предсоздание обращения/карточки клиента" style="endArrow=block;html=1;" parent="1" source="sys_3" target="sys_2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

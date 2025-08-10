@@ -1,0 +1,35 @@
+@startuml Task3_C4_Context
+!define C4P https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master
+!includeurl C4P/C4_Context.puml
+!includeurl C4P/C4_Container.puml
+LAYOUT_LEFT_RIGHT()
+
+Person(customer, "Клиент", "Новый и действующий клиент банка")
+Person_Ext(bo_deposits, "Бэк-офис депозитов", "Сотрудники обработки заявок")
+Person_Ext(bo_credits, "Бэк-офис кредитов", "Для контекста: доступ к ставкам")
+Person_Ext(branch, "Сотрудник отделения (ФО)", "Проводит KYC/оформление в АБС")
+
+System_Boundary(dc, "Онлайн-каналы") {
+  System(web, "Сайт банка", "PHP + React", "Показывает депозиты, принимает заявки (лиды)")
+  System(ib, "Интернет-банк", "ASP.NET MVC 4.5 + MS SQL", "Подача заявки на депозит, персональные ставки, SMS-подтверждение")
+}
+
+System(abs, "АБС", "Oracle + PL/SQL + Delphi-клиент", "Core banking: счета, депозиты, проводки")
+System_Ext(ccs, "Система кол-центра", "React + Spring Boot + PostgreSQL", "Приём и обработка лидов/обращений")
+System_Ext(sms, "СМС-шлюз банка", "", "Отправка SMS-уведомлений")
+System_Ext(telco, "Телеком-оператор", "", "Доставка SMS")
+System(mrs, "Сервис ставок (новый)", "Java/.NET + MS SQL/Oracle", "Единое хранилище и расчёт ставок для депозитов, доступ для обоих бэк-офисов")
+
+Rel(customer, web, "Просмотр ставок, подача заявки (лид)", "HTTPS/TLS")
+Rel(web, ccs, "Создание заявки/лида", "REST/HTTPS")
+Rel(customer, ib, "Просмотр персональных ставок, подача заявки", "HTTPS/TLS + SMS OTP")
+Rel(ib, mrs, "Запрос персональных ставок", "REST/HTTPS")
+Rel(bo_deposits, abs, "Подтверждение условий и открытие депозита", "через рабочее место в АБС")
+Rel(ib, abs, "НЕТ прямых вызовов в MVP", "требование снижения нагрузки", "-[#red]->")
+Rel(ib, sms, "Инициирует уведомления (через АБС/шлюз)", "интеграция")
+Rel(abs, sms, "Отправка статусов: ставка подтверждена, депозит открыт")
+Rel(sms, telco, "Передача SMS")
+Rel(telco, customer, "Доставка SMS")
+Rel(branch, abs, "KYC и оформление для новых клиентов", "в отделении")
+
+@enduml
